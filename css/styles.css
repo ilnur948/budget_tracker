@@ -1,0 +1,131 @@
+:root {
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --text: #1a202c;
+  --muted: #718096;
+  --border: #e2e8f0;
+  --primary: #2b6cb0;
+  --income: #2f855a;
+  --expense: #c53030;
+}
+[data-theme="dark"] {
+  --bg: #1a202c;
+  --card: #2d3748;
+  --text: #f7fafc;
+  --muted: #a0aec0;
+  --border: #4a5568;
+  --primary: #63b3ed;
+  --income: #68d391;
+  --expense: #fc8181;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 12px;
+  padding-bottom: 80px;
+}
+.hidden { display: none !important; }
+
+.app-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.app-header h1 { font-size: 1.4rem; margin: 0; }
+.header-actions { display: flex; gap: 6px; }
+
+.icon-btn {
+  background: transparent; border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 8px; cursor: pointer;
+  color: var(--text); font-size: 1rem;
+}
+.icon-btn:hover { background: var(--border); }
+
+.dashboard {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+  margin-bottom: 16px;
+}
+.card {
+  background: var(--card); border-radius: 12px; padding: 12px;
+  display: flex; flex-direction: column; gap: 4px;
+  border: 1px solid var(--border);
+}
+.card .label { font-size: 0.75rem; color: var(--muted); }
+.card .value { font-size: 1.05rem; font-weight: 600; }
+.card.balance .value { color: var(--primary); }
+.card.income .value { color: var(--income); }
+.card.expense .value { color: var(--expense); }
+
+.quick-add, .filters {
+  background: var(--card); border-radius: 12px; padding: 12px;
+  margin-bottom: 12px; border: 1px solid var(--border);
+}
+.tx-form .row {
+  display: flex; gap: 8px; margin-bottom: 8px;
+}
+.tx-form input, .tx-form select, .filters input, .filters select {
+  flex: 1; padding: 10px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--bg); color: var(--text);
+  font-size: 1rem; min-width: 0;
+}
+.btn {
+  padding: 10px 14px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--bg); color: var(--text);
+  font-size: 1rem; cursor: pointer;
+}
+.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn-primary:hover { opacity: 0.9; }
+.grow { flex: 1; }
+.link-btn {
+  background: none; border: none; color: var(--primary);
+  cursor: pointer; padding: 6px 0; font-size: 0.9rem;
+}
+
+.filters { display: flex; flex-direction: column; gap: 8px; }
+
+.tx-list { list-style: none; margin: 0; padding: 0; }
+.tx-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; margin-bottom: 8px;
+}
+.tx-main { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tx-cat { font-weight: 600; }
+.tx-date, .tx-note { font-size: 0.8rem; color: var(--muted); }
+.tx-note { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tx-amount { font-weight: 600; white-space: nowrap; }
+.tx-income .tx-amount { color: var(--income); }
+.tx-expense .tx-amount { color: var(--expense); }
+.tx-actions { display: flex; gap: 4px; }
+
+.empty { text-align: center; color: var(--muted); padding: 24px; }
+
+.update-banner {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; gap: 12px; z-index: 100;
+}
+.update-banner .btn { background: #fff; color: var(--primary); border-color: #fff; }
+
+dialog {
+  border: none; border-radius: 12px; padding: 16px;
+  background: var(--card); color: var(--text);
+  max-width: 480px; width: calc(100% - 24px);
+}
+dialog::backdrop { background: rgba(0,0,0,0.4); }
+.cats-list { list-style: none; padding: 0; margin: 12px 0; }
+.cats-list li {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+}
+dialog .row { display: flex; gap: 8px; margin-bottom: 8px; }
+dialog input { flex: 1; padding: 10px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--bg); color: var(--text); }
+
+@media (min-width: 640px) {
+  body { max-width: 720px; margin: 0 auto; }
+  .dashboard { grid-template-columns: 1fr 1fr 1fr; }
+}
