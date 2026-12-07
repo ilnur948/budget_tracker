@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b6cb0" />
+  <title>Бюджет</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="update-banner" class="update-banner hidden">
+    <span>Доступна новая версия</span>
+    <button id="update-btn" class="btn btn-primary">Обновить</button>
+  </div>
+
+  <header class="app-header">
+    <h1>💰 Бюджет</h1>
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" title="Тема">🌓</button>
+      <button id="export-btn" class="icon-btn" title="Экспорт">⬇️</button>
+      <label for="import-input" class="icon-btn" title="Импорт">⬆️</label>
+      <input id="import-input" type="file" accept="application/json" hidden />
+    </div>
+  </header>
+
+  <section class="dashboard">
+    <div class="card balance">
+      <span class="label">Баланс</span>
+      <span id="balance" class="value">0 ₽</span>
+    </div>
+    <div class="card income">
+      <span class="label">Доход (мес.)</span>
+      <span id="income-total" class="value">0 ₽</span>
+    </div>
+    <div class="card expense">
+      <span class="label">Расход (мес.)</span>
+      <span id="expense-total" class="value">0 ₽</span>
+    </div>
+  </section>
+
+  <section class="quick-add">
+    <form id="tx-form" class="tx-form">
+      <input type="hidden" id="tx-id" />
+      <div class="row">
+        <input id="tx-amount" type="number" step="0.01" inputmode="decimal"
+               placeholder="Сумма" required autocomplete="off" />
+        <select id="tx-type">
+          <option value="expense">Расход</option>
+          <option value="income">Доход</option>
+        </select>
+      </div>
+      <div class="row">
+        <select id="tx-category">
+          <option value="">Без категории</option>
+        </select>
+        <input id="tx-date" type="date" required />
+      </div>
+      <div class="row">
+        <input id="tx-note" type="text" placeholder="Комментарий (необязательно)" autocomplete="off" />
+      </div>
+      <div class="row">
+        <button type="submit" class="btn btn-primary grow" id="tx-submit">Добавить</button>
+        <button type="button" id="tx-cancel" class="btn hidden">Отмена</button>
+      </div>
+    </form>
+    <button id="manage-cats" class="link-btn">Управление категориями</button>
+  </section>
+
+  <section class="filters">
+    <input id="search" type="search" placeholder="Поиск по комментарию..." />
+    <select id="filter-type">
+      <option value="">Все типы</option>
+      <option value="expense">Расходы</option>
+      <option value="income">Доходы</option>
+    </select>
+    <input id="filter-month" type="month" />
+  </section>
+
+  <ul id="tx-list" class="tx-list"></ul>
+  <p id="empty-state" class="empty hidden">Пока нет записей. Добавь первую 👆</p>
+
+  <!-- Модалка категорий -->
+  <dialog id="cats-dialog">
+    <h2>Категории</h2>
+    <form id="cat-form" class="row">
+      <input id="cat-name" type="text" placeholder="Название категории" required />
+      <button type="submit" class="btn btn-primary">Добавить</button>
+    </form>
+    <ul id="cats-list" class="cats-list"></ul>
+    <button id="cats-close" class="btn">Закрыть</button>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
