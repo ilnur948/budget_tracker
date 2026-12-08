@@ -147,6 +147,7 @@ export function setupUi() {
   });
 
   subscribe(render);
+  render(getState());
 }
 
 function resetForm() {
